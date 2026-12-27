@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheClient: FPS compared</title>
+<meta name="description" content="Average FPS on a Minecraft server: Lunar Client 100, OneClient 135, TheClient 275 to 325. Same PC, same settings.">
+<style>
+/* Outfit is licensed under the SIL Open Font License 1.1 */
+@font-face { font-family: Outfit; src: url(outfit.ttf); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: dark; --ground: #171630; --well: #201f40; --line: #3a3863; --ink: #f6f1ff; --soft: #bcb6d8; --cream: #ffe699; --other: #7f7aa8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 Outfit, "Trebuchet MS", sans-serif; }
+main, footer { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+header { position: relative; }
+header img { display: block; width: 100%; height: min(62vh, 34rem); object-fit: cover; object-position: 50% 40%; }
+header::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--ground)); }
+h1 { position: relative; z-index: 1; margin: -3.5rem 0 1rem; font-size: clamp(2.1rem, 6vw, 3.9rem); line-height: 1.06; font-weight: 700; letter-spacing: -.02em; max-width: 17ch; text-wrap: balance; }
+h2 { margin: 0 0 .25rem; font-size: 1.35rem; font-weight: 600; }
+p { margin: 0 0 1rem; max-width: 62ch; color: var(--soft); }
+a { color: var(--cream); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.get { display: inline-block; margin: .5rem 0 0; padding: .8rem 2.4rem; background: var(--cream); color: #221f3d; font-weight: 600; text-decoration: none; border: 4px solid #0d0c1e; }
+.get:hover { background: #fff1c2; }
+section { margin-top: 4rem; }
+.chart { margin: 1.75rem 0 1.5rem; display: grid; gap: 1.4rem; }
+.row { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1rem; }
+.name { font-weight: 500; }
+.track { position: relative; display: flex; align-items: center; height: 2.5rem; border-left: 1px solid var(--line); }
+.bar { height: 1.5rem; background: var(--other); }
+.us .bar { background: var(--cream); }
+.us .span { height: 1.5rem; margin-left: 2px; background: repeating-linear-gradient(135deg, var(--cream) 0 4px, #8d8060 4px 8px); }
+.fps { margin-left: .7rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.us .fps { font-size: 1.35rem; }
+.tip { position: absolute; left: 0; bottom: 100%; padding: .35rem .7rem; background: #0d0c1e; border: 1px solid var(--line); font-size: .92rem; white-space: nowrap; opacity: 0; pointer-events: none; }
+.row:hover .tip, .track:focus-visible .tip { opacity: 1; }
+table { border-collapse: collapse; width: 100%; max-width: 38rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .55rem 1rem .55rem 0; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; color: var(--soft); }
+footer { margin-block: 5rem 2.5rem; font-size: .92rem; }
+@media (max-width: 34rem) { .row { grid-template-columns: 1fr; gap: .1rem; } .tip { display: none; } }
+</style>
+</head>
+<body>
+<header><img src="lobby.jpg" width="854" height="480" alt="The lobby of TheClient: a cherry garden with five portals and the player in the middle"></header>
+<main>
+<h1>About three times the FPS of Lunar Client</h1>
+<p>TheClient is a Minecraft client for Java Edition 26.3. On the maker's PC it averages 275 to 325 FPS on a server.</p>
+<a class="get" href="https://github.com/timeblazeddragon/TheClient/releases/latest">Download TheClient</a>
+
+<section aria-labelledby="fps">
+<h2 id="fps">Average FPS on a server</h2>
+<p>Same PC and exactly the same settings in all three clients. More is better.</p>
+<div class="chart">
+<div class="row"><div class="name">Lunar Client</div><div class="track" tabindex="0"><div class="bar" style="width:25%"></div><span class="fps">100</span><span class="tip">Lunar Client: 100 FPS on average</span></div></div>
+<div class="row"><div class="name">OneClient</div><div class="track" tabindex="0"><div class="bar" style="width:33.75%"></div><span class="fps">135</span><span class="tip">OneClient: 135 FPS, 1.35 times Lunar Client</span></div></div>
+<div class="row us"><div class="name">TheClient</div><div class="track" tabindex="0"><div class="bar" style="width:68.75%"></div><div class="span" style="width:12.5%"></div><span class="fps">275&ndash;325</span><span class="tip">TheClient: 275 to 325 FPS. The striped part is the range.</span></div></div>
+</div>
+</section>
+
+<section aria-labelledby="table">
+<h2 id="table">What that means</h2>
+<table>
+<thead><tr><th scope="col">Client</th><th scope="col">Average FPS</th><th scope="col">TheClient has</th></tr></thead>
+<tbody>
+<tr><td>Lunar Client</td><td>100</td><td>2.8 to 3.3 times as many</td></tr>
+<tr><td>OneClient</td><td>135</td><td>2 to 2.4 times as many</td></tr>
+<tr><td>TheClient</td><td>275&ndash;325</td><td></td></tr>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How this was measured</h2>
+<p>These are the averages the maker of TheClient sees while playing on a server. They come from one PC and are not a lab test. Your numbers depend on your PC, your settings and the server, so try it yourself.</p>
+</section>
+</main>
+<footer><p>TheClient is not made by or connected with Mojang, Microsoft, Lunar Client or OneClient. Minecraft is a trademark of Microsoft.</p></footer>
+</body>
+</html>
