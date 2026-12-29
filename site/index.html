@@ -2,107 +2,85 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TheClient</title>
 <meta name="description" content="A client for Minecraft Java 26.3">
 <meta property="og:title" content="TheClient">
 <meta property="og:description" content="A client for Minecraft Java 26.3">
-<meta property="og:image" content="lobby.jpg">
-<meta name="theme-color" content="#1b1b1b">
+<meta property="og:image" content="https://theclient-psi.vercel.app/lobby/midnight.jpg">
+<meta name="theme-color" content="#0b0a14">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="round" aria-hidden="true"></canvas>
-
-<header id="title">
-<div class="logo"><h1>TheClient</h1><p id="splash" aria-hidden="true"></p></div>
+<header>
+<a class="brand" href="#top"><img src="logo.svg" width="48" height="48" alt="">TheClient</a>
 <nav aria-label="Main">
-<a class="b" href="#download">Download</a>
-<button class="b" id="walk" type="button">Walk around the lobby</button>
-<a class="b half" href="#mods">Mods</a>
-<a class="b half" href="#wardrobe">Wardrobe</a>
-<a class="b half" href="#games">Games</a>
-<a class="b half" href="#story">Story</a>
-<a class="b half" href="#fps">FPS</a>
-<a class="b half" href="#news">News</a>
+<a href="#features">Features</a>
+<a href="#fps">FPS</a>
+<a href="#news">News</a>
+<a href="#story">Story</a>
+<a href="https://github.com/timeblazeddragon/TheClient">GitHub</a>
 </nav>
-<p class="corner left">TheClient <span id="version"></span><br>Minecraft 26.3</p>
-<p class="corner right"><a href="https://github.com/timeblazeddragon/TheClient">GitHub</a><br>Not an official Minecraft product</p>
+<a class="get" href="https://github.com/timeblazeddragon/TheClient/releases/latest" data-get>Download</a>
 </header>
 
-<main>
-<section id="download" aria-labelledby="download-t">
-<h2 id="download-t" tabindex="-1">Download</h2>
-<div class="body mid">
-<p>Minecraft Java 26.3</p>
-<a class="b" href="https://github.com/timeblazeddragon/TheClient/releases/latest/download/TheClient.exe">Windows</a>
-<a class="b" href="https://github.com/timeblazeddragon/TheClient/releases/latest/download/TheClient-Mac.zip">Mac</a>
-<p class="dim">The launcher isn't signed yet. Windows might warn you or block it.</p>
-<p class="dim"><a href="https://github.com/timeblazeddragon/TheClient/releases">Older versions</a></p>
+<main id="top">
+<div class="hero">
+<div id="views" aria-hidden="true"><img src="lobby/midnight.jpg" class="on" alt=""></div>
+<div class="mid">
+<img class="logo" src="logo.svg" width="256" height="256" alt="">
+<h1>TheClient</h1>
+<p>A client for Minecraft Java 26.3</p>
+<div class="two">
+<a class="btn yellow" href="https://github.com/timeblazeddragon/TheClient/releases/latest" data-get>Download</a>
+<button class="btn purple" id="next" type="button" hidden>Change lobby</button>
 </div>
-</section>
-
-<section id="mods" aria-labelledby="mods-t">
-<h2 id="mods-t" tabindex="-1">Mods</h2>
-<div class="body">
-<figure><img src="mods.jpg" width="1200" height="675" loading="lazy" alt="The settings, sorted into PvP, Survival, Camera, Chat and more"><figcaption>Everything can be turned off. Your own Fabric mods work too.</figcaption></figure>
-<figure><img src="aurora.jpg" width="1200" height="675" loading="lazy" alt="Green northern lights in the night sky"><figcaption>Northern lights</figcaption></figure>
 </div>
-</section>
-
-<section id="wardrobe" aria-labelledby="wardrobe-t">
-<h2 id="wardrobe-t" tabindex="-1">Wardrobe</h2>
-<div class="body">
-<figure><img src="wardrobe.jpg" width="1200" height="675" loading="lazy" alt="A list of hats, and the player with a party hat"><figcaption>You unlock these by playing. Nothing costs money.</figcaption></figure>
+<p id="where" aria-live="polite"></p>
 </div>
-</section>
 
-<section id="games" aria-labelledby="games-t">
-<h2 id="games-t" tabindex="-1">Games</h2>
-<div class="body">
-<figure><img src="parkour.jpg" width="1200" height="675" loading="lazy" alt="Parkour over wool blocks, high above the lobby"><figcaption>Parkour, 50 levels</figcaption></figure>
-<figure><img src="chess.jpg" width="1200" height="675" loading="lazy" alt="A game of chess against the computer"><figcaption>Chess</figcaption></figure>
-<p>Also snake, fishing, draughts and an aim trainer.</p>
+<div class="tiles" id="features">
+<button type="button" data-img="mods.jpg" data-text="Everything can be turned off. Your own Fabric mods work too."><img src="mods.jpg" alt=""><b>Mods built in</b></button>
+<button type="button" data-img="wardrobe.jpg" data-text="Over 50 hats, wings and trails. You unlock them by playing."><img src="wardrobe.jpg" alt="" class="hat"><b>Free cosmetics</b></button>
+<button type="button" data-img="parkour.jpg" data-text="50 levels of parkour. There's also chess, snake, fishing and an aim trainer."><img src="parkour.jpg" alt=""><b>Lobby games</b></button>
+<button type="button" data-img="aurora.jpg" data-text="Northern lights at night. Also fireflies, birds and wind in the leaves."><img src="aurora.jpg" alt=""><b>Living world</b></button>
 </div>
-</section>
 
-<section id="story" aria-labelledby="story-t">
-<h2 id="story-t" tabindex="-1">Story</h2>
-<div class="body rows" id="chapters"></div>
-</section>
-
-<section id="fps" aria-labelledby="fps-t">
-<h2 id="fps-t" tabindex="-1">FPS</h2>
-<div class="body mid">
+<section class="fps" id="fps">
+<div>
+<h2>275+</h2>
+<p class="big">FPS on a laptop with no graphics card</p>
 <table>
 <tr><th scope="row">Lunar Client</th><td>100</td></tr>
 <tr><th scope="row">OneClient</th><td>135</td></tr>
-<tr class="us"><th scope="row">TheClient</th><td>275-325</td></tr>
+<tr><th scope="row">TheClient</th><td>275 to 325</td></tr>
 </table>
-<p class="dim">Average on a server, same settings.<br>i5-1135G7 laptop, no graphics card.</p>
-<p class="dim"><a href="https://timeblazeddragon.github.io/TheClient/">How it was measured</a></p>
+<p class="note">Average on a server, same settings, i5-1135G7. <a href="https://timeblazeddragon.github.io/TheClient/">How it was measured</a></p>
 </div>
+<img src="mods.jpg" alt="The settings of TheClient">
 </section>
 
-<section id="news" aria-labelledby="news-t">
-<h2 id="news-t" tabindex="-1">News</h2>
-<div class="body rows" id="versions"><p><a href="https://github.com/timeblazeddragon/TheClient/releases">All versions</a></p></div>
+<section class="light" id="news">
+<h2>News</h2>
+<div class="cards" id="versions"><p><a href="https://github.com/timeblazeddragon/TheClient/releases">All versions</a></p></div>
 </section>
+
+<section class="light" id="story">
+<a class="story" href="#story"><img src="lobby/end.jpg" loading="lazy" alt=""><span><b>Somebody lost a journal</b><i>There's a story hidden on the islands behind the lobby</i></span></a>
+</section>
+
+<div class="strip"><img src="logo.svg" width="96" height="96" alt=""><p>Free, for Windows and Mac.</p><a class="btn yellow" href="https://github.com/timeblazeddragon/TheClient/releases/latest" data-get>Download</a></div>
 </main>
-<footer><button class="b" id="done" type="button">Done</button></footer>
 
-<div id="hall">
-<canvas id="view" aria-label="The lobby"></canvas>
-<div id="labels" aria-hidden="true"></div>
-<p id="how"></p>
-<div id="tools"><button class="b" id="turn" type="button"></button><button class="b" id="leave" type="button">Back to title</button></div>
-<div id="stick" aria-hidden="true"><i></i></div>
-</div>
-<p id="wait" role="status"></p>
+<footer>
+<nav aria-label="More"><a href="https://github.com/timeblazeddragon/TheClient">GitHub</a><a href="https://github.com/timeblazeddragon/TheClient/releases">All versions</a><a href="https://timeblazeddragon.github.io/TheClient/">FPS test</a></nav>
+<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+
+<dialog id="box"><button type="button" class="x" aria-label="Close">&times;</button><div></div></dialog>
+<template id="get"><h2>Download</h2><div class="two"><a class="btn yellow" href="https://github.com/timeblazeddragon/TheClient/releases/latest/download/TheClient.exe">Windows</a><a class="btn yellow" href="https://github.com/timeblazeddragon/TheClient/releases/latest/download/TheClient-Mac.zip">Mac</a></div><p>The launcher isn't signed yet. Windows might warn you or block it.</p></template>
 <script src="data.js"></script>
-<script src="paint.js"></script>
-<script src="world.js"></script>
-<script src="round.js"></script>
 <script src="page.js"></script>
 </body>
 </html>
