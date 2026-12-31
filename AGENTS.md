@@ -67,12 +67,12 @@ TheClient is the temporary working name. A new short, distinctive, pronounceable
 
 - [TheClient](https://github.com/timeblazeddragon/TheClient) (this repo): public distribution, release/version/pack assets, website in `site/` and documentation in `docs/`. The snapshot audited on 2026-12-30 has compiled native mod artifacts, not its editable Java source. Do not treat compiled JARs as a source tree or patch them in place.
 - [TheClient-Launcher](https://github.com/timeblazeddragon/TheClient-Launcher): Java desktop launcher, bootstrap, updater, installer, rendering, social support and automated tests. Read its local AGENTS.md.
-- TheClient-tests and native mod source: confirm exact repository path, permissions, build/mappings/version, and test workflow with the maintainers before making native changes. Not audited in this snapshot; do not assume their structure.
+- Internal cross-platform testing has been reviewed at the workflow level. Its compiled check is not the native mod source, and its passing jobs do not establish full client compatibility. Keep internal test details private. Confirm the exact native source repository, permissions, build/mappings/version and test workflow with maintainers before modifying native gameplay.
 - Keep release feed schema and compatible artifact naming across repositories. Make cross-repo compatibility changes in paired PRs with tested migration/rollback. Only publish releases by the agreed process; don't embed Minecraft or unlicensed assets in distribution.
 
 ## 5. Current milestone and completion gate
 
-1. Obtain native source/test access, document architecture and reproducible build, establish a clean baseline.
+1. Obtain editable native client source and test-probe source/build instructions, document architecture, and establish a reproducible baseline.
 2. Preserve and validate install/launch/update/account flows and add cross-platform regression coverage. Prioritize the authorized app authentication transition and integrity/privacy review (coordinated with both partners).
 3. Establish the performance baseline and one-click optimization plan. Start the visual identity study in parallel only as design/prototype, without disrupting game delivery.
 4. Deliver polished launcher/HUD/lobby improvements and extend existing Sword/Crystal/Mace lessons and bots in staged PRs. Evaluate player feedback before expanding scope.
