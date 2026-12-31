@@ -2,7 +2,7 @@
 
 ## Scope and baseline
 
-Reviewed the default-branch trees and tracked readable source/configuration/documentation of TheClient at `f5fccca6c3f5dabfa3cfbcbacc3e735bb91029f6` and TheClient-Launcher at `aecee82112defac539eb8eee8db398e641fbc98b`. Binary game artifacts and images were inventoried, not reverse engineered or validated at runtime. TheClient-tests could not be accessed; native client source remains unreviewed. Release notes are evidence of advertised functionality, not proof of the implementation. No game runtime, account sign-in, external network or graphical performance test was performed in this audit.
+Reviewed the default-branch trees and tracked readable source/configuration/documentation of TheClient at `f5fccca6c3f5dabfa3cfbcbacc3e735bb91029f6` and TheClient-Launcher at `aecee82112defac539eb8eee8db398e641fbc98b`. Binary game artifacts and images were inventoried, not reverse engineered or validated at runtime. The internal cross-platform test repository was subsequently reviewed via authorized collaborator access. Its readable workflow and existing results were reviewed, but its compiled test probe was not reverse engineered or executed by the auditor; editable native client source remains unreviewed. Detailed internal testing findings remain in the private testing contribution guide. Release notes are evidence of advertised functionality, not proof of the implementation. No game runtime, account sign-in, external network or graphical performance test was performed in this audit.
 
 - Public release repo currently ships client v0.18 and versioned packs; the modern pack includes 26.3. The launcher has its own JAR and installer versions (build.gradle 1.0.5; installer 1.1.2 at this snapshot).
 - Launcher uses Java Swing/Java2D; Gradle builds with Java 21 and compiles to Java 17; the game downloads the appropriate runtime independently. Windows bootstrap and macOS app wrapper are separate.
@@ -32,7 +32,7 @@ Reviewed the default-branch trees and tracked readable source/configuration/docu
 
 ## Recommended first contributions
 
-1. Source access + reproducible native build and smoke-test inventory. Document the exact tested versions and existing features before modifying them.
+1. Editable native source access + reproducible native and test-probe builds and smoke-test inventory. Document the exact tested versions and existing features before modifying them.
 2. Paired launcher foundation PR for cross-platform CI, safe isolated fixtures and reproducible diagnostics. Review authentication and release integrity with both maintainers in a separate, scope-controlled PR.
 3. Establish performance measurement; deliver one reversible optimization improvement with before/after results.
 4. Prototype a visual direction from the existing game/launcher assets, get joint approval, then implement one polished high-use screen and verify it on Windows/macOS.
